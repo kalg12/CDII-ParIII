@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDII-ParIII - Actividad 1: Conceptos Básicos de Páginas Web</title>
+    <style>
+        :root {
+            --bg1: #eef4ff;
+            --bg2: #f8fbff;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --primary-soft: #dbeafe;
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --danger: #dc2626;
+            --danger-soft: #fee2e2;
+            --purple: #7c3aed;
+            --purple-soft: #ede9fe;
+            --border: #d1d5db;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .screen { display: none; animation: fade 0.35s ease; }
+        .screen.active { display: block; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(209, 213, 219, 0.7);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3 { margin-top: 0; color: #0f172a; }
+        p { line-height: 1.65; }
+        .subtle { color: var(--muted); }
+
+        .form-grid { display: grid; gap: 14px; }
+
+        label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-light { background: #e5e7eb; color: #111827; }
+
+        .error {
+            display: none;
+            background: var(--danger-soft);
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 12px;
+            font-weight: bold;
+        }
+        .error.show { display: block; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .student-box { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .pill {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+
+        .progress-wrap { margin-top: 18px; }
+        .progress-label { font-weight: bold; margin-bottom: 8px; }
+
+        .progress-track {
+            height: 14px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            transition: width 0.3s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value { font-size: 2rem; font-weight: bold; color: var(--primary); }
+        .stat-label { color: var(--muted); font-size: 0.9rem; font-weight: bold; }
+
+        .matching-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 22px;
+        }
+
+        .concepts-column, .definitions-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .column-header {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-soft);
+        }
+
+        .concept-item {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-weight: bold;
+            cursor: grab;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .concept-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            transform: translateX(4px);
+        }
+
+        .concept-item.dragging { opacity: 0.5; cursor: grabbing; }
+        .concept-item.matched { background: var(--success-soft); border-color: var(--success); color: #166534; cursor: default; }
+
+        .concept-item.wrong {
+            animation: shake 0.5s ease;
+            border-color: var(--danger);
+            background: var(--danger-soft);
+        }
+
+        .definition-item {
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .definition-item.drag-over {
+            border-color: var(--primary);
+            border-style: solid;
+            background: var(--primary-soft);
+        }
+
+        .definition-item.correct {
+            background: var(--success-soft);
+            border: 2px solid var(--success);
+            border-style: solid;
+        }
+
+        .definition-item .matched-concept {
+            font-weight: bold;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .definition-item .definition-text { color: var(--muted); font-size: 0.95rem; }
+        .definition-item.correct .definition-text { color: #166534; font-weight: bold; }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+        .feedback-box {
+            margin-top: 18px;
+            border-radius: 18px;
+            padding: 16px;
+            display: none;
+            font-weight: bold;
+        }
+        .feedback-box.show { display: block; }
+        .feedback-box.good { background: var(--success-soft); border: 1px solid #86efac; color: #166534; }
+        .feedback-box.bad { background: var(--danger-soft); border: 1px solid #fca5a5; color: #991b1b; }
+
+        .final-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .final-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .final-card strong { display: block; font-size: 1.85rem; color: #0f172a; margin-bottom: 6px; }
+        .final-card.success { background: var(--success-soft); border-color: var(--success); }
+        .final-card.success strong { color: var(--success); }
+
+        .final-box {
+            margin-top: 18px;
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border: 1px solid #dbeafe;
+            border-radius: 18px;
+            padding: 20px;
+            line-height: 1.75;
+        }
+
+        .evidence-id {
+            font-family: monospace;
+            background: #0f172a;
+            color: #4ade80;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            margin-top: 12px;
+            display: inline-block;
+        }
+
+        .congrats-icon { font-size: 4rem; text-align: center; margin-bottom: 16px; }
+
+        .instructions {
+            background: var(--purple-soft);
+            border: 1px solid #c4b5fd;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .instructions h3 { color: var(--purple); margin-bottom: 8px; }
+        .instructions ul { margin: 0; padding-left: 20px; color: #4c1d95; }
+        .instructions li { margin-bottom: 4px; }
+        .concept-icon { margin-right: 8px; }
+
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+        @media (max-width: 900px) { .matching-area, .stats-grid, .final-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 700px) { .container { padding: 14px; } .card { padding: 16px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="screen active" id="screenStart">
+            <div class="card hero">
+                <div>
+                    <span class="badge">CDII - Parcial III</span>
+                    <h1>Actividad 1: Conceptos Básicos de Páginas Web</h1>
+                    <p>En esta actividad interactiva vas a <strong>relacionar conceptos básicos</strong> de páginas web con sus definiciones correctas.</p>
+                    <p>Arrastra cada <strong>concepto</strong> y suéltalo en la <strong>definición</strong> que le corresponde.</p>
+                    
+                    <div class="instructions">
+                        <h3>¿Cómo funciona?</h3>
+                        <ul>
+                            <li>Verás 11 conceptos a la izquierda y 11 definiciones a la derecha</li>
+                            <li>Arrastra un concepto y suéltalo sobre la definición correcta</li>
+                            <li>Obtén retroalimentación inmediata en cada intento</li>
+                            <li>Tu objetivo es acertar todos los conceptos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="margin: 0; background: #fafafa;">
+                    <h2>Datos del estudiante</h2>
+                    <div class="form-grid">
+                        <div>
+                            <label for="studentName">Nombre(s)</label>
+                            <input id="studentName" type="text" placeholder="Escribe tu nombre">
+                        </div>
+                        <div>
+                            <label for="studentLastname">Apellidos</label>
+                            <input id="studentLastname" type="text" placeholder="Escribe tus apellidos">
+                        </div>
+                        <div>
+                            <label for="studentCareer">Carrera</label>
+                            <select id="studentCareer">
+                                <option value="">Selecciona tu carrera</option>
+                                <option>TÉCNICO EN ACUACULTURA</option>
+                                <option>TÉCNICO EN MECÁNICA NAVAL</option>
+                                <option>TÉCNICO EN PREPARACIÓN DE ALIMENTOS Y BEBIDAS</option>
+                                <option>TÉCNICO EN RECREACIONES ACUÁTICAS</option>
+                                <option>TÉCNICO EN AIRE ACONDICIONADO</option>
+                                <option>TÉCNICO LABORATORISTA AMBIENTAL</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="studentGroup">Grupo</label>
+                            <select id="studentGroup">
+                                <option value="">Selecciona un grupo</option>
+                                <option>A</option>
+                                <option>B</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="startBtn">Comenzar actividad</button>
+                        <div class="error" id="startError"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screenActivity">
+            <div class="card">
+                <div class="topbar">
+                    <div>
+                        <h2 style="margin-bottom: 6px">Relaciona los conceptos</h2>
+                        <p class="subtle" style="margin: 0">Arrastra cada concepto a su definición correcta</p>
+                    </div>
+                    <div class="student-box">
+                        <div class="pill" id="pillName">Nombre:</div>
+                        <div class="pill" id="pillCareer">Carrera:</div>
+                        <div class="pill" id="pillGroup">Grupo:</div>
+                        <div class="pill" id="pillProgress">0/11</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctCount">0</div>
+                        <div class="stat-label">Correctos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="incorrectCount">0</div>
+                        <div class="stat-label">Incorrectos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracyPercent">0%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+
+                <div class="progress-wrap">
+                    <div class="progress-label">Progreso</div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="instructions" style="margin-top: 20px;">
+                    <h3>Conceptos a relacionar</h3>
+                    <ul>
+                        <li><strong>Conceptos básicos:</strong> Página web, Sitio web, Enlace, Menú, Sección, Botón, Imagen</li>
+                        <li><strong>Estructura HTML:</strong> Header, Hero, Body, Footer</li>
+                    </ul>
+                </div>
+
+                <div class="matching-area">
+                    <div class="concepts-column">
+                        <div class="column-header">📚 Conceptos</div>
+                        <div id="conceptsContainer"></div>
+                    </div>
+                    <div class="definitions-column">
+                        <div class="column-header">📝 Definiciones</div>
+                        <div id="definitionsContainer"></div>
+                    </div>
+                </div>
+
+                <div class="feedback-box" id="feedbackBox"></div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="finishBtn" disabled>Ver resultados</button>
+                    <button class="btn btn-light" id="restartBtn">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screenResults">
+            <div class="card">
+                <div class="congrats-icon" id="resultIcon">🎉</div>
+                <h2 id="resultTitle">¡Actividad completada!</h2>
+                
+                <div class="final-grid">
+                    <div class="final-card">
+                        <strong id="finalName">-</strong>
+                        Estudiante
+                    </div>
+                    <div class="final-card">
+                        <strong id="finalCareer">-</strong>
+                        Carrera
+                    </div>
+                    <div class="final-card">
+                        <strong id="finalGroup">-</strong>
+                        Grupo
+                    </div>
+                </div>
+
+                <div class="final-grid" style="margin-top: 8px;">
+                    <div class="final-card">
+                        <strong id="finalCorrect">0</strong>
+                        Correctos
+                    </div>
+                    <div class="final-card">
+                        <strong id="finalIncorrect">0</strong>
+                        Incorrectos
+                    </div>
+                    <div class="final-card">
+                        <strong id="finalAccuracy">0%</strong>
+                        Precisión
+                    </div>
+                </div>
+
+                <div class="final-box">
+                    <h3 style="margin-top: 0">Resumen de conceptos aprendidos</h3>
+                    <div id="conceptsSummary"></div>
+                </div>
+
+                <div class="final-box" style="background: #0f172a; color: #fff;">
+                    <h3 style="color: #4ade80; margin-top: 0;">ID de Evidencia</h3>
+                    <p style="color: #94a3b8;">Guarda este código como comprobante de tu actividad:</p>
+                    <div class="evidence-id" id="evidenceId">-</div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-success" id="playAgainBtn">Hacer de nuevo</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const conceptsData = [
+            { id: "pagina-web", name: "Página web", icon: "🌐", definition: "Documento digital que se puede ver en un navegador de internet" },
+            { id: "sitio-web", name: "Sitio web", icon: "🏠", definition: "Conjunto de páginas web relacionadas entre sí" },
+            { id: "enlace", name: "Enlace", icon: "🔗", definition: "Elemento que permite ir de una página a otra o a otro contenido" },
+            { id: "menu", name: "Menú", icon: "☰", definition: "Lista de opciones que permite navegar por las diferentes secciones" },
+            { id: "seccion", name: "Sección", icon: "📄", definition: "Parte dividida de una página que agrupa contenido relacionado" },
+            { id: "boton", name: "Botón", icon: "🔘", definition: "Elemento interactivo que ejecuta una acción al hacer clic" },
+            { id: "imagen", name: "Imagen", icon: "🖼️", definition: "Recurso visual que muestra fotografías o gráficos en una página" },
+            { id: "header", name: "Header", icon: "📌", definition: "Parte superior de la página donde se coloca el título, logo y navegación" },
+            { id: "hero", name: "Hero", icon: "🦸", definition: "Sección principal que ocupa toda la pantalla para llamar la atención" },
+            { id: "body", name: "Body", icon: "📦", definition: "Cuerpo principal del documento donde va todo el contenido visible" },
+            { id: "footer", name: "Footer", icon: "📋", definition: "Parte inferior de la página con información de contacto y derechos" }
+        ];
+
+        const state = {
+            name: "",
+            lastname: "",
+            career: "",
+            group: "",
+            correctAnswers: 0,
+            incorrectAnswers: 0,
+            matched: [],
+            evidenceId: ""
+        };
+
+        const screenStart = document.getElementById("screenStart");
+        const screenActivity = document.getElementById("screenActivity");
+        const screenResults = document.getElementById("screenResults");
+
+        let draggedConcept = null;
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function generateEvidenceId() {
+            const initials = `${state.name.charAt(0) || "X"}${state.lastname.charAt(0) || "X"}`.toUpperCase();
+            const group = (state.group || "X").toUpperCase();
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, "0");
+            const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `CDII3-A1-${initials}${group}-${stamp}-${random}`;
+        }
+
+        function showScreen(screen) {
+            [screenStart, screenActivity, screenResults].forEach(s => s.classList.remove("active"));
+            screen.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetState() {
+            state.correctAnswers = 0;
+            state.incorrectAnswers = 0;
+            state.matched = [];
+        }
+
+        function updateStats() {
+            const total = state.correctAnswers + state.incorrectAnswers;
+            const accuracy = total > 0 ? Math.round((state.correctAnswers / total) * 100) : 0;
+            document.getElementById("correctCount").textContent = state.correctAnswers;
+            document.getElementById("incorrectCount").textContent = state.incorrectAnswers;
+            document.getElementById("accuracyPercent").textContent = accuracy + "%";
+            document.getElementById("pillProgress").textContent = `${state.matched.length}/11`;
+            const progress = (state.matched.length / conceptsData.length) * 100;
+            document.getElementById("progressBar").style.width = progress + "%";
+            document.getElementById("finishBtn").disabled = state.matched.length < conceptsData.length;
+        }
+
+        function renderConcepts() {
+            const container = document.getElementById("conceptsContainer");
+            container.innerHTML = "";
+            const shuffledConcepts = shuffleArray(conceptsData);
+            shuffledConcepts.forEach(concept => {
+                const div = document.createElement("div");
+                div.className = "concept-item";
+                div.id = `concept-${concept.id}`;
+                div.draggable = true;
+                div.innerHTML = `<span class="concept-icon">${concept.icon}</span>${concept.name}`;
+                div.addEventListener("dragstart", handleDragStart);
+                div.addEventListener("dragend", handleDragEnd);
+                container.appendChild(div);
+            });
+        }
+
+        function renderDefinitions() {
+            const container = document.getElementById("definitionsContainer");
+            container.innerHTML = "";
+            const shuffledDefs = shuffleArray(conceptsData);
+            shuffledDefs.forEach(concept => {
+                const div = document.createElement("div");
+                div.className = "definition-item";
+                div.id = `def-${concept.id}`;
+                div.dataset.conceptId = concept.id;
+                div.innerHTML = `<span class="definition-text">${concept.definition}</span>`;
+                div.addEventListener("dragover", handleDragOver);
+                div.addEventListener("dragleave", handleDragLeave);
+                div.addEventListener("drop", handleDrop);
+                container.appendChild(div);
+            });
+        }
+
+        function handleDragStart(e) {
+            draggedConcept = e.target;
+            e.target.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", e.target.id);
+        }
+
+        function handleDragEnd(e) {
+            e.target.classList.remove("dragging");
+            document.querySelectorAll(".definition-item").forEach(item => item.classList.remove("drag-over"));
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            if (!e.target.closest(".definition-item").classList.contains("correct")) {
+                e.target.closest(".definition-item").classList.add("drag-over");
+            }
+        }
+
+        function handleDragLeave(e) {
+            e.target.closest(".definition-item")?.classList.remove("drag-over");
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const defItem = e.target.closest(".definition-item");
+            if (!defItem || defItem.classList.contains("correct")) return;
+            defItem.classList.remove("drag-over");
+            const conceptEl = document.getElementById(e.dataTransfer.getData("text/plain"));
+            if (!conceptEl) return;
+            const conceptId = conceptEl.id.replace("concept-", "");
+            const defConceptId = defItem.dataset.conceptId;
+            if (conceptId === defConceptId) {
+                defItem.classList.add("correct");
+                defItem.innerHTML = `<div class="matched-concept"><span class="icon">✅</span><span>${conceptEl.textContent.trim()}</span></div><div class="definition-text">${defItem.querySelector(".definition-text").textContent}</div>`;
+                conceptEl.classList.add("matched");
+                conceptEl.draggable = false;
+                state.correctAnswers++;
+                state.matched.push(conceptId);
+                showFeedback(true, `¡Correcto! "${conceptEl.textContent.trim()}" es la respuesta correcta.`);
+            } else {
+                defItem.classList.add("wrong");
+                conceptEl.classList.add("wrong");
+                state.incorrectAnswers++;
+                setTimeout(() => { defItem.classList.remove("wrong"); conceptEl.classList.remove("wrong"); }, 500);
+                showFeedback(false, "Incorrecto. Intenta de nuevo con otro concepto.");
+            }
+            updateStats();
+        }
+
+        function showFeedback(isGood, message) {
+            const feedbackBox = document.getElementById("feedbackBox");
+            feedbackBox.className = `feedback-box show ${isGood ? "good" : "bad"}`;
+            feedbackBox.innerHTML = message;
+            setTimeout(() => feedbackBox.classList.remove("show"), 2000);
+        }
+
+        function buildResults() {
+            const fullName = `${state.name} ${state.lastname}`.trim();
+            const total = state.correctAnswers + state.incorrectAnswers;
+            const accuracy = total > 0 ? Math.round((state.correctAnswers / total) * 100) : 0;
+            document.getElementById("finalName").textContent = fullName;
+            document.getElementById("finalCareer").textContent = state.career;
+            document.getElementById("finalGroup").textContent = state.group;
+            document.getElementById("finalCorrect").textContent = state.correctAnswers;
+            document.getElementById("finalIncorrect").textContent = state.incorrectAnswers;
+            document.getElementById("finalAccuracy").textContent = accuracy + "%";
+            
+            if (accuracy >= 80) {
+                document.getElementById("resultIcon").textContent = "🏆";
+                document.getElementById("resultTitle").textContent = "¡Excelente trabajo!";
+            } else if (accuracy >= 60) {
+                document.getElementById("resultIcon").textContent = "👍";
+                document.getElementById("resultTitle").textContent = "¡Buen trabajo!";
+            } else {
+                document.getElementById("resultIcon").textContent = "💪";
+                document.getElementById("resultTitle").textContent = "Sigue practicando";
+            }
+            
+            const summary = document.getElementById("conceptsSummary");
+            summary.innerHTML = "<p>Has aprendido a identificar los siguientes conceptos:</p><ul>";
+            conceptsData.forEach(concept => {
+                summary.innerHTML += `<li><strong>${concept.icon} ${concept.name}:</strong> ${concept.definition}</li>`;
+            });
+            summary.innerHTML += "</ul>";
+            
+            state.evidenceId = generateEvidenceId();
+            document.getElementById("evidenceId").textContent = state.evidenceId;
+        }
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+            const name = document.getElementById("studentName").value.trim();
+            const lastname = document.getElementById("studentLastname").value.trim();
+            const career = document.getElementById("studentCareer").value;
+            const group = document.getElementById("studentGroup").value;
+            const errorEl = document.getElementById("startError");
+            
+            if (!name) { errorEl.textContent = "Escribe tu nombre."; errorEl.classList.add("show"); return; }
+            if (!lastname) { errorEl.textContent = "Escribe tus apellidos."; errorEl.classList.add("show"); return; }
+            if (!career) { errorEl.textContent = "Selecciona tu carrera."; errorEl.classList.add("show"); return; }
+            if (!group) { errorEl.textContent = "Selecciona un grupo."; errorEl.classList.add("show"); return; }
+            
+            errorEl.classList.remove("show");
+            state.name = name;
+            state.lastname = lastname;
+            state.career = career;
+            state.group = group;
+            
+            const fullName = `${name} ${lastname}`.trim();
+            document.getElementById("pillName").textContent = "Nombre: " + fullName;
+            document.getElementById("pillCareer").textContent = "Carrera: " + career.substring(0, 25) + "...";
+            document.getElementById("pillGroup").textContent = "Grupo: " + group;
+            
+            resetState();
+            renderConcepts();
+            renderDefinitions();
+            updateStats();
+            showScreen(screenActivity);
+        });
+
+        document.getElementById("finishBtn").addEventListener("click", () => {
+            buildResults();
+            showScreen(screenResults);
+        });
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            resetState();
+            renderConcepts();
+            renderDefinitions();
+            updateStats();
+            document.getElementById("feedbackBox").classList.remove("show");
+        });
+
+        document.getElementById("playAgainBtn").addEventListener("click", () => {
+            resetState();
+            renderConcepts();
+            renderDefinitions();
+            updateStats();
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentLastname").value = "";
+            document.getElementById("studentCareer").value = "";
+            document.getElementById("studentGroup").value = "";
+            showScreen(screenStart);
+        });
+
+        updateStats();
+    </script>
+</body>
+</html>

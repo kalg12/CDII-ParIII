@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDII-ParIII - Activity 1: Directions In My School</title>
+    <style>
+        :root {
+            --bg-gradient-1: #1e3a5f;
+            --bg-gradient-2: #0f2744;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --primary: #3b82f6;
+            --primary-soft: #dbeafe;
+            --success: #10b981;
+            --success-soft: #d1fae5;
+            --danger: #ef4444;
+            --danger-soft: #fee2e2;
+            --warning: #f59e0b;
+            --warning-soft: #fef3c7;
+            --purple: #8b5cf6;
+            --purple-soft: #ede9fe;
+            --border: #e5e7eb;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .screen { display: none; animation: fadeIn 0.5s ease; }
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            margin: 0 0 16px 0;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2, h3 { margin: 0 0 12px 0; color: var(--text-main); }
+        p { line-height: 1.7; color: var(--text-muted); }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+        }
+
+        .instructions-box {
+            background: linear-gradient(135deg, var(--primary-soft) 0%, var(--purple-soft) 100%);
+            border: 2px solid #93c5fd;
+            border-radius: 18px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .instructions-box h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions-box ul {
+            margin: 0;
+            padding-left: 24px;
+            color: #1e40af;
+        }
+
+        .instructions-box li {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .english-text {
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--success) 0%, #059669 100%); color: white; }
+        .btn-light { background: #f3f4f6; color: var(--text-main); }
+        .btn-print { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+
+        .error {
+            display: none;
+            background: var(--danger-soft);
+            color: #991b1b;
+            border: 2px solid #fca5a5;
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 600;
+        }
+        .error.show { display: block; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            background: linear-gradient(135deg, var(--primary-soft) 0%, var(--purple-soft) 100%);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .progress-wrap {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            height: 16px;
+            background: #e5e7eb;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--purple) 100%);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* MAP STYLES */
+        .map-container {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 3px solid #22c55e;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .map-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 20px;
+        }
+
+        .school-map {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .map-area {
+            border: 3px solid #86efac;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 10px;
+        }
+
+        .map-area:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .map-area.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            animation: pulse 1.5s infinite;
+        }
+
+        .map-area .icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .map-area .name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .map-area.entrance { grid-column: 1; grid-row: 1; background: #fef3c7; border-color: #fbbf24; }
+        .map-area.classroom-1 { grid-column: 2; grid-row: 1; background: #dbeafe; border-color: #60a5fa; }
+        .map-area.smoke-zone { grid-column: 4; grid-row: 1; background: #fee2e2; border-color: #f87171; }
+        .map-area.library { grid-column: 4; grid-row: 1; background: #ede9fe; border-color: #a78bfa; }
+        .map-area.library { grid-column: 3; grid-row: 1; }
+        .map-area.hallway { grid-column: 1 / 5; grid-row: 2; background: #f3f4f6; border-color: #9ca3af; min-height: 60px; }
+        .map-area.hallway .icon { font-size: 1.5rem; }
+        .map-area.cafeteria { grid-column: 1; grid-row: 3; background: #fed7aa; border-color: #fb923c; }
+        .map-area.bathroom { grid-column: 3; grid-row: 3; background: #e0e7ff; border-color: #818cf8; }
+        .map-area.trash { grid-column: 2; grid-row: 3; background: #fecaca; border-color: #f87171; }
+        .map-area.awareness-wall { grid-column: 4; grid-row: 3; background: #d1fae5; border-color: #34d399; }
+
+        .map-area.wrong {
+            animation: shake 0.5s ease;
+            border-color: var(--danger) !important;
+            background: var(--danger-soft) !important;
+        }
+
+        .map-area.correct {
+            border-color: var(--success) !important;
+            background: var(--success-soft) !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* TASK AREA */
+        .task-area {
+            background: linear-gradient(135deg, var(--primary-soft) 0%, var(--purple-soft) 100%);
+            border: 2px solid #93c5fd;
+            border-radius: 18px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .task-instruction {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .task-instruction .english {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .task-instruction .spanish {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .answer-section {
+            margin: 24px 0;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .answer-btn {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-btn.yes {
+            background: var(--success-soft);
+            border-color: var(--success);
+            color: #166534;
+        }
+
+        .answer-btn.no {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .answer-btn.selected {
+            animation: bounce 0.3s ease;
+        }
+
+        .answer-btn.correct {
+            background: var(--success-soft);
+            border-color: var(--success);
+            border-width: 4px;
+        }
+
+        .answer-btn.wrong {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+            border-width: 4px;
+        }
+
+        .feedback-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-popup.show { transform: translate(-50%, -50%) scale(1); }
+        .feedback-popup.correct { background: linear-gradient(135deg, var(--success) 0%, #059669 100%); color: white; box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4); }
+        .feedback-popup.incorrect { background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%); color: white; box-shadow: 0 20px 60px rgba(239, 68, 68, 0.4); }
+
+        /* WRITING SECTION */
+        .writing-section {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .writing-prompt {
+            background: var(--warning-soft);
+            border: 2px solid var(--warning);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .writing-prompt h4 {
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+
+        .writing-prompt p {
+            color: #78350f;
+            margin: 0;
+        }
+
+        .direction-inputs {
+            display: grid;
+            gap: 16px;
+        }
+
+        .direction-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .direction-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .direction-item input {
+            flex: 1;
+        }
+
+        .hint-box {
+            background: var(--purple-soft);
+            border: 2px solid var(--purple);
+            border-radius: 14px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .hint-box h4 {
+            color: var(--purple);
+            margin-bottom: 10px;
+        }
+
+        .hint-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #5b21b6;
+        }
+
+        .hint-box li {
+            margin-bottom: 6px;
+        }
+
+        /* RESULTS */
+        .results-section { text-align: center; }
+
+        .results-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .results-title {
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-card strong {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .result-card span {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .result-card.highlight {
+            background: linear-gradient(135deg, var(--success-soft) 0%, #a7f3d0 100%);
+            border-color: var(--success);
+        }
+
+        .result-card.highlight strong { color: var(--success); }
+
+        .evidence-box {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border-radius: 18px;
+            padding: 24px;
+            color: white;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .evidence-box h3 {
+            color: #a5b4fc;
+            margin-bottom: 12px;
+        }
+
+        .evidence-box p {
+            color: #c7d2fe;
+            margin-bottom: 16px;
+        }
+
+        .evidence-id {
+            background: #0f0d1a;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #4ade80;
+            display: inline-block;
+        }
+
+        .print-section {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .print-section h3 {
+            margin-bottom: 16px;
+        }
+
+        .print-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .print-info-item {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .print-info-item label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .print-info-item .value {
+            font-weight: 700;
+            color: var(--text-main);
+            overflow-wrap: anywhere;
+        }
+
+        .forum-box {
+            background: var(--primary-soft);
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        .forum-box h4 {
+            margin: 0 0 8px 0;
+            color: #1e3a8a;
+        }
+
+        .forum-box ol {
+            margin: 0 0 10px 20px;
+            color: #1e3a8a;
+        }
+
+        .forum-box input {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 1000px) {
+            .hero, .results-grid, .answer-options { grid-template-columns: 1fr; }
+            .school-map { grid-template-columns: repeat(2, 1fr); }
+            .map-area.hallway { grid-column: 1 / 3; }
+            .map-area.entrance { grid-column: 1; }
+            .map-area.classroom-1 { grid-column: 2; }
+            .map-area.library { grid-column: 1; grid-row: 2; }
+            .map-area.smoke-zone { grid-column: 2; grid-row: 2; }
+            .map-area.cafeteria { grid-column: 1; grid-row: 4; }
+            .map-area.trash { grid-column: 2; grid-row: 4; }
+            .map-area.bathroom { grid-column: 1; grid-row: 5; }
+            .map-area.awareness-wall { grid-column: 2; grid-row: 5; }
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 16px; }
+            .card { padding: 20px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: white; padding: 20px; }
+            .no-print { display: none !important; }
+            .print-section { display: block !important; border: 2px solid #000; }
+            .card { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- START SCREEN -->
+        <div class="screen active" id="screenStart">
+            <div class="card hero">
+                <div>
+                    <span class="badge">🌍 Directions In My School</span>
+                    <h1>School Directions And Awareness Map</h1>
+                    <p class="english-text">"Identify school problem areas and write directions in English."</p>
+                    <p>En esta actividad vas a identificar y escribir indicaciones de ubicación en inglés sobre espacios del plantel donde hay problemáticas (basura, humo) o acciones de mejora (mensajes de concientización).</p>
+                    
+                    <div class="instructions-box">
+                        <h3>📋 Instructions / Instrucciones</h3>
+                        <ul>
+                            <li><strong class="english-text">Step 1:</strong> Observe the school map and select places with a problem or an improvement action</li>
+                            <li><strong class="english-text">Step 2:</strong> Read the instruction in English and decide if it matches the selected place (Yes/No)</li>
+                            <li><strong class="english-text">Step 3:</strong> Complete 5 tasks in the map section</li>
+                            <li><strong class="english-text">Step 4:</strong> Write 5 brief directions in English to problematic/improvement places</li>
+                            <li><strong class="english-text">Step 5:</strong> Generate evidence in PDF and share your Drive link in the forum</li>
+                        </ul>
+                    </div>
+
+                    <div class="instructions-box">
+                        <h3>📝 Location Expressions / Expresiones de ubicación</h3>
+                        <ul>
+                            <li><strong>go straight</strong> - ve derecho</li>
+                            <li><strong>turn left / turn right</strong> - gira a la izquierda / derecha</li>
+                            <li><strong>next to</strong> - al lado de</li>
+                            <li><strong>across from</strong> - enfrente de</li>
+                            <li><strong>there is / there are</strong> - hay</li>
+                            <li><strong>in front of</strong> - en frente de</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="margin: 0; background: #fafafa;">
+                    <h2 style="margin-bottom: 20px;">Student Information / Datos del estudiante</h2>
+                    <div class="form-grid">
+                        <div>
+                            <label for="studentName">First Name / Nombre(s)</label>
+                            <input id="studentName" type="text" placeholder="Your first name">
+                        </div>
+                        <div>
+                            <label for="studentLastname">Last Name / Apellidos</label>
+                            <input id="studentLastname" type="text" placeholder="Your last name">
+                        </div>
+                        <div>
+                            <label for="studentCareer">Career / Carrera</label>
+                            <select id="studentCareer">
+                                <option value="">Select your career</option>
+                                <option>TÉCNICO EN ACUACULTURA</option>
+                                <option>TÉCNICO EN MECÁNICA NAVAL</option>
+                                <option>TÉCNICO EN PREPARACIÓN DE ALIMENTOS Y BEBIDAS</option>
+                                <option>TÉCNICO EN RECREACIONES ACUÁTICAS</option>
+                                <option>TÉCNICO EN AIRE ACONDICIONADO</option>
+                                <option>TÉCNICO LABORATORISTA AMBIENTAL</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="studentGroup">Group / Grupo</label>
+                            <select id="studentGroup">
+                                <option value="">Select group</option>
+                                <option>A</option>
+                                <option>B</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="studentDate">Date / Fecha</label>
+                            <input id="studentDate" type="date">
+                        </div>
+                        <button class="btn btn-primary" id="startBtn" style="margin-top: 10px;">Start Adventure 🚀</button>
+                        <div class="error" id="startError"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div class="screen" id="screenGame">
+            <div class="card">
+                <div class="topbar">
+                    <div class="student-info">
+                        <div class="pill" id="pillName">Student:</div>
+                        <div class="pill" id="pillCareer">Career:</div>
+                        <div class="pill" id="pillGroup">Group:</div>
+                        <div class="pill" id="pillStep">Step 1/2</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid no-print">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctCount">0</div>
+                        <div class="stat-label">✅ Correct</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="scoreCount">0</div>
+                        <div class="stat-label">📊 Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="taskCount">0/5</div>
+                        <div class="stat-label">📝 Tasks</div>
+                    </div>
+                </div>
+
+                <div class="progress-wrap no-print">
+                    <div class="progress-label">
+                        <span>Progress / Progreso</span>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- PART 1: MAP SELECTION -->
+                <div id="part1Section">
+                    <div class="map-container no-print">
+                        <div class="map-title">🏫 School Problem And Improvement Map / Croquis escolar</div>
+                        <div class="school-map">
+                            <div class="map-area entrance" data-place="entrance">
+                                <span class="icon">🚪</span>
+                                <span class="name">Entrance</span>
+                            </div>
+                            <div class="map-area classroom-1" data-place="classroom">
+                                <span class="icon">📚</span>
+                                <span class="name">Classroom</span>
+                            </div>
+                            <div class="map-area library" data-place="library">
+                                <span class="icon">📗</span>
+                                <span class="name">Library</span>
+                            </div>
+                            <div class="map-area smoke-zone" data-place="smoke-zone">
+                                <span class="icon">🚬</span>
+                                <span class="name">Smoke Zone</span>
+                            </div>
+                            <div class="map-area hallway" data-place="hallway">
+                                <span class="icon">🚶</span>
+                                <span class="name">Hallway / Pasillo</span>
+                            </div>
+                            <div class="map-area cafeteria" data-place="cafeteria">
+                                <span class="icon">🍽️</span>
+                                <span class="name">Cafeteria</span>
+                            </div>
+                            <div class="map-area bathroom" data-place="bathroom">
+                                <span class="icon">🚻</span>
+                                <span class="name">Bathroom</span>
+                            </div>
+                            <div class="map-area trash" data-place="trash">
+                                <span class="icon">🗑️</span>
+                                <span class="name">Trash Area</span>
+                            </div>
+                            <div class="map-area awareness-wall" data-place="awareness-wall">
+                                <span class="icon">📢</span>
+                                <span class="name">Awareness Wall</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-area no-print">
+                        <div class="task-instruction" id="taskInstruction">
+                            <div class="english" id="taskEnglish">Click on the map to start!</div>
+                            <div class="spanish" id="taskSpanish">¡Haz clic en el mapa para comenzar!</div>
+                        </div>
+
+                        <div id="answerSection" style="display: none;">
+                            <p style="text-align: center; font-weight: 600; margin-bottom: 16px;">Does this English instruction match the selected place?</p>
+                            <div class="answer-options">
+                                <button class="answer-btn yes" id="btnYes" data-answer="yes">
+                                    ✅ Yes / Sí
+                                </button>
+                                <button class="answer-btn no" id="btnNo" data-answer="no">
+                                    ❌ No
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actions no-print">
+                        <button class="btn btn-success" id="nextPartBtn" disabled>Continue to Writing (Step 2) →</button>
+                        <button class="btn btn-light" id="restartGameBtn">Restart 🔄</button>
+                    </div>
+                </div>
+
+                <!-- PART 2: WRITING DIRECTIONS -->
+                <div id="part2Section" style="display: none;">
+                    <div class="writing-section">
+                        <h3>✏️ Write 5 Directions To Problematic/Improvement Areas</h3>
+                        <div class="writing-prompt">
+                            <h4>🎯 Task / Tarea:</h4>
+                            <p class="english-text">Write 5 short directions in English from the <strong>ENTRANCE</strong> to places where you can observe a school issue (trash, smoke) or an improvement action (awareness messages).</p>
+                            <p>Escribe 5 indicaciones breves en inglés para orientar a una persona desde la <strong>ENTRADA</strong> hacia lugares con problemática o acción de mejora.</p>
+                        </div>
+
+                        <div class="hint-box">
+                            <h4>💡 Useful Expressions / Expresiones útiles:</h4>
+                            <ul>
+                                <li>Go straight - Ve derecho</li>
+                                <li>Turn left / Turn right - Gira a la izquierda / derecha</li>
+                                <li>Next to / Across from - Al lado de / Enfrente de</li>
+                                <li>There is / There are - Hay</li>
+                            </ul>
+                        </div>
+
+                        <div class="direction-inputs">
+                            <div class="direction-item">
+                                <span class="direction-number">1</span>
+                                <input type="text" id="direction1" placeholder="Example: Go straight. There is trash next to the cafeteria.">
+                            </div>
+                            <div class="direction-item">
+                                <span class="direction-number">2</span>
+                                <input type="text" id="direction2" placeholder="Use turn left / turn right...">
+                            </div>
+                            <div class="direction-item">
+                                <span class="direction-number">3</span>
+                                <input type="text" id="direction3" placeholder="Use next to / across from...">
+                            </div>
+                            <div class="direction-item">
+                                <span class="direction-number">4</span>
+                                <input type="text" id="direction4" placeholder="Use there is / there are...">
+                            </div>
+                            <div class="direction-item">
+                                <span class="direction-number">5</span>
+                                <input type="text" id="direction5" placeholder="Write your final short direction...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actions no-print">
+                        <button class="btn btn-success" id="finishBtn">See Results 🎉</button>
+                        <button class="btn btn-light" id="backPartBtn">← Back to Map</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div class="screen" id="screenResults">
+            <div class="card">
+                <div class="results-section">
+                    <div class="results-icon" id="resultIcon">🏆</div>
+                    <h2 class="results-title" id="resultTitle">Adventure Complete!</h2>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <strong id="finalName">-</strong>
+                            <span>Student</span>
+                        </div>
+                        <div class="result-card">
+                            <strong id="finalCareer">-</strong>
+                            <span>Career</span>
+                        </div>
+                        <div class="result-card">
+                            <strong id="finalGroup">-</strong>
+                            <span>Group</span>
+                        </div>
+                        <div class="result-card highlight">
+                            <strong id="finalScore">-</strong>
+                            <span>Final Score</span>
+                        </div>
+                    </div>
+
+                    <div class="print-section">
+                        <h3>📄 Evidence / Comprobante</h3>
+                        <div class="print-info">
+                            <div class="print-info-item">
+                                <label>Name / Nombre:</label>
+                                <div class="value" id="printName">-</div>
+                            </div>
+                            <div class="print-info-item">
+                                <label>Date / Fecha:</label>
+                                <div class="value" id="printDate">-</div>
+                            </div>
+                            <div class="print-info-item">
+                                <label>Career / Carrera:</label>
+                                <div class="value" id="printCareer">-</div>
+                            </div>
+                            <div class="print-info-item">
+                                <label>Group / Grupo:</label>
+                                <div class="value" id="printGroup">-</div>
+                            </div>
+                            <div class="print-info-item" style="grid-column: 1 / 3;">
+                                <label>Drive Link / Enlace Drive:</label>
+                                <div class="value" id="printDriveLink">Not provided / No registrado</div>
+                            </div>
+                        </div>
+
+                        <div class="evidence-box">
+                            <h3>🆔 Evidence ID / ID de Evidencia</h3>
+                            <p>Save this code as proof of your activity:</p>
+                            <div class="evidence-id" id="evidenceId">-</div>
+                        </div>
+
+                        <div class="forum-box no-print">
+                            <h4>📤 Final Step: Share In Forum "Directions in my school"</h4>
+                            <ol>
+                                <li>Print this evidence as PDF.</li>
+                                <li>Upload the PDF to your personal Drive.</li>
+                                <li>Set link visibility to "Anyone with the link".</li>
+                                <li>Paste the link in the forum: Directions in my school.</li>
+                            </ol>
+                            <label for="driveLinkInput">Drive link (optional record in this evidence):</label>
+                            <input id="driveLinkInput" type="url" placeholder="https://drive.google.com/...">
+                        </div>
+
+                        <div class="actions no-print">
+                            <button class="btn btn-print" onclick="window.print()">🖨️ Print / Imprimir</button>
+                            <button class="btn btn-primary" id="playAgainBtn">🔄 Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-popup" id="feedbackPopup"></div>
+
+    <script>
+        const tasksData = [
+            { place: "trash", english: "Go straight from the entrance. There is trash next to the cafeteria.", spanish: "Ve derecho desde la entrada. Hay basura junto a la cafetería.", correct: "trash" },
+            { place: "smoke-zone", english: "Turn right in the hallway. There is smoke across from the library.", spanish: "Gira a la derecha en el pasillo. Hay humo frente a la biblioteca.", correct: "smoke-zone" },
+            { place: "awareness-wall", english: "Turn left and go straight. There are awareness posters across from the bathroom.", spanish: "Gira a la izquierda y ve derecho. Hay carteles de concientización frente al baño.", correct: "awareness-wall" },
+            { place: "cafeteria", english: "The cafeteria is next to the trash area.", spanish: "La cafetería está al lado del área de basura.", correct: "cafeteria" },
+            { place: "library", english: "There is a no-smoking message next to the library.", spanish: "Hay un mensaje de no fumar junto a la biblioteca.", correct: "library" },
+            { place: "bathroom", english: "Go straight and turn right; the bathroom is across from the awareness wall.", spanish: "Ve derecho y gira a la derecha; el baño está frente al muro de concientización.", correct: "bathroom" },
+            { place: "entrance", english: "The entrance is in front of the hallway.", spanish: "La entrada está frente al pasillo.", correct: "entrance" }
+        ];
+
+        const state = {
+            name: "",
+            lastname: "",
+            career: "",
+            group: "",
+            date: "",
+            currentTask: 0,
+            selectedPlace: null,
+            correctCount: 0,
+            completedTasks: [],
+            score: 0,
+            evidenceId: "",
+            driveLink: ""
+        };
+
+        const screenStart = document.getElementById("screenStart");
+        const screenGame = document.getElementById("screenGame");
+        const screenResults = document.getElementById("screenResults");
+
+        let shuffledTasks = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function generateEvidenceId() {
+            const initials = `${state.name.charAt(0) || "X"}${state.lastname.charAt(0) || "X"}`.toUpperCase();
+            const group = (state.group || "X").toUpperCase();
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, "0");
+            const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `CDII3-A1D-${initials}${group}-${stamp}-${random}`;
+        }
+
+        function showScreen(screen) {
+            [screenStart, screenGame, screenResults].forEach(s => s.classList.remove("active"));
+            screen.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateProgress() {
+            const progress = (state.completedTasks.length / 5) * 100;
+            document.getElementById("progressBar").style.width = progress + "%";
+            document.getElementById("progressText").textContent = Math.round(progress) + "%";
+            document.getElementById("taskCount").textContent = `${state.completedTasks.length}/5`;
+            document.getElementById("correctCount").textContent = state.correctCount;
+            document.getElementById("scoreCount").textContent = state.score;
+        }
+
+        function loadTask() {
+            if (state.currentTask >= 5) {
+                document.getElementById("nextPartBtn").disabled = false;
+                return;
+            }
+
+            const task = shuffledTasks[state.currentTask];
+            document.getElementById("taskEnglish").textContent = task.english;
+            document.getElementById("taskSpanish").textContent = task.spanish;
+            document.getElementById("answerSection").style.display = "none";
+            state.selectedPlace = null;
+
+            document.querySelectorAll(".map-area").forEach(area => {
+                area.classList.remove("selected", "wrong", "correct");
+            });
+
+            updateProgress();
+        }
+
+        function showFeedback(isCorrect, message) {
+            const popup = document.getElementById("feedbackPopup");
+            popup.textContent = message;
+            popup.className = `feedback-popup show ${isCorrect ? "correct" : "incorrect"}`;
+            
+            setTimeout(() => {
+                popup.classList.remove("show");
+            }, 2000);
+        }
+
+        document.querySelectorAll(".map-area").forEach(area => {
+            area.addEventListener("click", () => {
+                if (state.currentTask >= 5) return;
+
+                document.querySelectorAll(".map-area").forEach(a => a.classList.remove("selected"));
+                area.classList.add("selected");
+                state.selectedPlace = area.dataset.place;
+                document.getElementById("answerSection").style.display = "block";
+            });
+        });
+
+        document.getElementById("btnYes").addEventListener("click", () => handleAnswer(true));
+        document.getElementById("btnNo").addEventListener("click", () => handleAnswer(false));
+
+        function handleAnswer(userSaysMatches) {
+            if (state.currentTask >= 5 || !state.selectedPlace) return;
+
+            const task = shuffledTasks[state.currentTask];
+            const taskPlaceEl = document.querySelector(`.map-area[data-place="${task.place}"]`);
+            const selectedEl = document.querySelector(`.map-area[data-place="${state.selectedPlace}"]`);
+            const userSelectedCorrectPlace = state.selectedPlace === task.place;
+
+            if (userSaysMatches === userSelectedCorrectPlace) {
+                state.correctCount++;
+                state.score += 20;
+                selectedEl.classList.add("correct");
+                showFeedback(true, "✅ Correct! / ¡Correcto!");
+            } else {
+                selectedEl.classList.add("wrong");
+                if (taskPlaceEl) taskPlaceEl.style.borderColor = "#10b981";
+                showFeedback(false, "❌ Not quite! / ¡No exactamente!");
+            }
+
+            state.completedTasks.push({
+                task: task.english,
+                selected: state.selectedPlace,
+                correct: task.place,
+                correctAnswer: userSaysMatches
+            });
+
+            state.currentTask++;
+
+            setTimeout(() => {
+                if (state.currentTask < 5) {
+                    loadTask();
+                } else {
+                    document.getElementById("nextPartBtn").disabled = false;
+                    updateProgress();
+                }
+            }, 1500);
+        }
+
+        document.getElementById("nextPartBtn").addEventListener("click", () => {
+            document.getElementById("part1Section").style.display = "none";
+            document.getElementById("part2Section").style.display = "block";
+            document.getElementById("pillStep").textContent = "Step 2/2";
+        });
+
+        document.getElementById("backPartBtn").addEventListener("click", () => {
+            document.getElementById("part2Section").style.display = "none";
+            document.getElementById("part1Section").style.display = "block";
+            document.getElementById("pillStep").textContent = "Step 1/2";
+        });
+
+        document.getElementById("finishBtn").addEventListener("click", buildResults);
+
+        function buildResults() {
+            let writtenDirections = 0;
+            for (let i = 1; i <= 5; i++) {
+                const input = document.getElementById(`direction${i}`);
+                if (input && input.value.trim().length > 10) {
+                    writtenDirections++;
+                }
+            }
+
+            const writingScore = writtenDirections * 4;
+            state.score += writingScore;
+
+            const fullName = `${state.name} ${state.lastname}`.trim();
+            
+            document.getElementById("finalName").textContent = fullName;
+            document.getElementById("finalCareer").textContent = state.career.length > 20 ? state.career.substring(0, 20) + "..." : state.career;
+            document.getElementById("finalGroup").textContent = state.group;
+            document.getElementById("finalScore").textContent = Math.min(state.score, 100) + "%";
+
+            document.getElementById("printName").textContent = fullName;
+            document.getElementById("printDate").textContent = state.date;
+            document.getElementById("printCareer").textContent = state.career;
+            document.getElementById("printGroup").textContent = state.group;
+            document.getElementById("printDriveLink").textContent = state.driveLink || "Not provided / No registrado";
+
+            if (state.score >= 80) {
+                document.getElementById("resultIcon").textContent = "🏆";
+                document.getElementById("resultTitle").textContent = "Excellent Work! / ¡Excelente trabajo!";
+            } else if (state.score >= 60) {
+                document.getElementById("resultIcon").textContent = "👍";
+                document.getElementById("resultTitle").textContent = "Good Job! / ¡Buen trabajo!";
+            } else {
+                document.getElementById("resultIcon").textContent = "💪";
+                document.getElementById("resultTitle").textContent = "Keep Practicing! / ¡Sigue practicando!";
+            }
+
+            state.evidenceId = generateEvidenceId();
+            document.getElementById("evidenceId").textContent = state.evidenceId;
+
+            showScreen(screenResults);
+        }
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+            const name = document.getElementById("studentName").value.trim();
+            const lastname = document.getElementById("studentLastname").value.trim();
+            const career = document.getElementById("studentCareer").value;
+            const group = document.getElementById("studentGroup").value;
+            const date = document.getElementById("studentDate").value;
+            const errorEl = document.getElementById("startError");
+
+            if (!name) { errorEl.textContent = "Write your first name / Escribe tu nombre."; errorEl.classList.add("show"); return; }
+            if (!lastname) { errorEl.textContent = "Write your last name / Escribe tus apellidos."; errorEl.classList.add("show"); return; }
+            if (!career) { errorEl.textContent = "Select your career / Selecciona tu carrera."; errorEl.classList.add("show"); return; }
+            if (!group) { errorEl.textContent = "Select your group / Selecciona tu grupo."; errorEl.classList.add("show"); return; }
+
+            errorEl.classList.remove("show");
+            state.name = name;
+            state.lastname = lastname;
+            state.career = career;
+            state.group = group;
+            state.date = date || new Date().toISOString().split("T")[0];
+            state.currentTask = 0;
+            state.correctCount = 0;
+            state.score = 0;
+            state.completedTasks = [];
+            state.selectedPlace = null;
+
+            shuffledTasks = shuffleArray(tasksData).slice(0, 5);
+
+            document.getElementById("pillName").textContent = `Student: ${name}`;
+            document.getElementById("pillCareer").textContent = `Career: ${career.substring(0, 15)}...`;
+            document.getElementById("pillGroup").textContent = `Group: ${group}`;
+
+            loadTask();
+            updateProgress();
+            showScreen(screenGame);
+        });
+
+        document.getElementById("restartGameBtn").addEventListener("click", () => {
+            state.currentTask = 0;
+            state.correctCount = 0;
+            state.score = 0;
+            state.completedTasks = [];
+            state.selectedPlace = null;
+
+            shuffledTasks = shuffleArray(tasksData).slice(0, 5);
+
+            document.getElementById("nextPartBtn").disabled = true;
+            document.getElementById("part1Section").style.display = "block";
+            document.getElementById("part2Section").style.display = "none";
+            document.getElementById("pillStep").textContent = "Step 1/2";
+
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`direction${i}`).value = "";
+            }
+
+            loadTask();
+            updateProgress();
+        });
+
+        document.getElementById("playAgainBtn").addEventListener("click", () => {
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentLastname").value = "";
+            document.getElementById("studentCareer").value = "";
+            document.getElementById("studentGroup").value = "";
+            document.getElementById("studentDate").value = "";
+            const linkInput = document.getElementById("driveLinkInput");
+            if (linkInput) {
+                linkInput.value = "";
+            }
+
+            state.currentTask = 0;
+            state.correctCount = 0;
+            state.score = 0;
+            state.completedTasks = [];
+            state.selectedPlace = null;
+
+            showScreen(screenStart);
+        });
+
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("studentDate").value = today;
+        document.getElementById("studentDate").max = today;
+
+        const driveLinkInput = document.getElementById("driveLinkInput");
+        if (driveLinkInput) {
+            driveLinkInput.addEventListener("input", (e) => {
+                state.driveLink = e.target.value.trim();
+                const printDriveLink = document.getElementById("printDriveLink");
+                if (printDriveLink) {
+                    printDriveLink.textContent = state.driveLink || "Not provided / No registrado";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

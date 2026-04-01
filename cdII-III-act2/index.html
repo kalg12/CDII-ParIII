@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CDII-ParIII - Actividad 2: Clasificación de Mensajes</title>
+    <style>
+      :root {
+        --bg-gradient-1: #667eea;
+        --bg-gradient-2: #764ba2;
+        --card-bg: #ffffff;
+        --text-main: #1f2937;
+        --text-muted: #6b7280;
+        --primary: #6366f1;
+        --primary-soft: #e0e7ff;
+        --success: #10b981;
+        --success-soft: #d1fae5;
+        --success-bg: #ecfdf5;
+        --danger: #ef4444;
+        --danger-soft: #fee2e2;
+        --danger-bg: #fef2f2;
+        --warning: #f59e0b;
+        --warning-soft: #fef3c7;
+        --pink: #ec4899;
+        --pink-soft: #fce7f3;
+        --purple: #8b5cf6;
+        --purple-soft: #ede9fe;
+        --yellow: #fbbf24;
+        --border: #e5e7eb;
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-main);
+        background: linear-gradient(
+          135deg,
+          var(--bg-gradient-1) 0%,
+          var(--bg-gradient-2) 100%
+        );
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .screen {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-10px);
+        }
+        75% {
+          transform: translateX(10px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+        }
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 32px;
+        margin-bottom: 24px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 30px;
+        align-items: start;
+      }
+
+      .badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      h1 {
+        margin: 0 0 16px 0;
+        font-size: 2.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--purple) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      h2,
+      h3 {
+        margin: 0 0 12px 0;
+        color: var(--text-main);
+      }
+
+      p {
+        line-height: 1.7;
+        color: var(--text-muted);
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 2px solid var(--border);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+      }
+
+      .btn {
+        border: none;
+        border-radius: 14px;
+        padding: 16px 24px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--purple) 100%
+        );
+        color: white;
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        color: white;
+      }
+
+      .btn-light {
+        background: #f3f4f6;
+        color: var(--text-main);
+      }
+
+      .error {
+        display: none;
+        background: var(--danger-soft);
+        color: #991b1b;
+        border: 2px solid #fca5a5;
+        border-radius: 14px;
+        padding: 14px;
+        font-weight: 600;
+      }
+      .error.show {
+        display: block;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .student-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        background: linear-gradient(
+          135deg,
+          var(--primary-soft) 0%,
+          var(--purple-soft) 100%
+        );
+        color: var(--primary);
+        border-radius: 50px;
+        padding: 10px 16px;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .progress-section {
+        margin: 20px 0;
+      }
+
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        height: 16px;
+        background: #e5e7eb;
+        border-radius: 50px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--success) 0%, #34d399 100%);
+        border-radius: 50px;
+        transition: width 0.5s ease;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 24px 0;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 2px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .stat-correct .stat-value {
+        color: var(--success);
+      }
+      .stat-incorrect .stat-value {
+        color: var(--danger);
+      }
+      .stat-accuracy .stat-value {
+        color: var(--primary);
+      }
+
+      .instructions-box {
+        background: linear-gradient(
+          135deg,
+          var(--pink-soft) 0%,
+          var(--purple-soft) 100%
+        );
+        border: 2px solid #c4b5fd;
+        border-radius: 18px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .instructions-box h3 {
+        color: var(--purple);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .instructions-box ul {
+        margin: 0;
+        padding-left: 24px;
+        color: #5b21b6;
+      }
+
+      .instructions-box li {
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .game-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 24px;
+      }
+
+      .messages-pile {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 3px dashed #f59e0b;
+        border-radius: 20px;
+        padding: 20px;
+        min-height: 400px;
+      }
+
+      .pile-header {
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #92400e;
+        margin-bottom: 16px;
+      }
+
+      .message-card {
+        background: white;
+        border: 2px solid #fcd34d;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        cursor: grab;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .message-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-color: var(--warning);
+      }
+
+      .message-card.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+      }
+
+      .message-card.moved {
+        display: none;
+      }
+
+      .message-emoji {
+        font-size: 1.5rem;
+      }
+
+      .category-column {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .category-box {
+        border: 3px solid;
+        border-radius: 20px;
+        padding: 20px;
+        min-height: 180px;
+        transition: all 0.3s ease;
+      }
+
+      .category-box.favors {
+        background: var(--success-bg);
+        border-color: var(--success);
+      }
+
+      .category-box.no-favors {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+      }
+
+      .category-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid currentColor;
+        opacity: 0.8;
+      }
+
+      .category-box.favors .category-header {
+        color: #047857;
+      }
+      .category-box.no-favors .category-header {
+        color: #b91c1c;
+      }
+
+      .category-icon {
+        font-size: 2rem;
+      }
+
+      .category-box.drag-over {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .category-box.favors.drag-over {
+        background: #a7f3d0;
+      }
+
+      .category-box.no-favors.drag-over {
+        background: #fecaca;
+      }
+
+      .placed-message {
+        background: white;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: bounce 0.3s ease;
+      }
+
+      .placed-message.correct {
+        border: 2px solid var(--success);
+        background: var(--success-soft);
+      }
+
+      .placed-message.incorrect {
+        border: 2px solid var(--danger);
+        background: var(--danger-soft);
+        animation: shake 0.5s ease;
+      }
+
+      .placed-message .emoji {
+        font-size: 1.3rem;
+      }
+
+      .feedback-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        padding: 30px 50px;
+        border-radius: 20px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-align: center;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .feedback-popup.show {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .feedback-popup.correct {
+        background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        color: white;
+        box-shadow: 0 20px 60px rgba(16, 185, 129, 0.4);
+      }
+
+      .feedback-popup.incorrect {
+        background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+        color: white;
+        box-shadow: 0 20px 60px rgba(239, 68, 68, 0.4);
+      }
+
+      .results-section {
+        text-align: center;
+      }
+
+      .results-icon {
+        font-size: 5rem;
+        margin-bottom: 20px;
+      }
+
+      .results-title {
+        font-size: 2rem;
+        margin-bottom: 24px;
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 18px 0;
+      }
+
+      .result-card {
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 14px;
+        text-align: center;
+      }
+
+      .result-card strong {
+        display: block;
+        font-size: 1.9rem;
+        line-height: 1.2;
+        margin-bottom: 4px;
+        word-break: break-word;
+      }
+
+      .result-card span {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .result-card.highlight {
+        background: linear-gradient(
+          135deg,
+          var(--success-soft) 0%,
+          #a7f3d0 100%
+        );
+        border-color: var(--success);
+      }
+
+      .result-card.highlight strong {
+        color: var(--success);
+      }
+
+      .reflection-box {
+        background: linear-gradient(
+          135deg,
+          var(--purple-soft) 0%,
+          var(--pink-soft) 100%
+        );
+        border: 2px solid #c4b5fd;
+        border-radius: 20px;
+        padding: 16px;
+        margin: 14px 0;
+        text-align: left;
+      }
+
+      .reflection-box h3 {
+        color: var(--purple);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .reflection-box p {
+        color: #4c1d95;
+        font-weight: 500;
+        line-height: 1.8;
+      }
+
+      .evidence-box {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+        border-radius: 18px;
+        padding: 16px;
+        color: white;
+        margin: 14px 0;
+      }
+
+      .evidence-box h3 {
+        color: #a5b4fc;
+        margin-bottom: 12px;
+      }
+
+      .evidence-box p {
+        color: #c7d2fe;
+        margin-bottom: 16px;
+      }
+
+      .evidence-id {
+        background: #0f0d1a;
+        padding: 16px 24px;
+        border-radius: 12px;
+        font-family: "Courier New", monospace;
+        font-size: 1.1rem;
+        color: #4ade80;
+        display: inline-block;
+      }
+
+      .actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        margin-top: 24px;
+      }
+
+      @media (max-width: 1000px) {
+        .hero,
+        .game-area,
+        .results-grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 16px;
+        }
+        .card {
+          padding: 20px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="screen active" id="screenStart">
+        <div class="card hero">
+          <div>
+            <span class="badge">🎯 Actividad 2</span>
+            <h1>Clasificación de Mensajes</h1>
+            <p>
+              En esta actividad vas a clasificar diferentes mensajes según
+              favorezcan o no a la comunidad.
+            </p>
+            <p>
+              Arrastra cada mensaje a la categoría correcta:
+              <strong>"Favorece a la comunidad"</strong> o
+              <strong>"No favorece a la comunidad"</strong>.
+            </p>
+
+            <div class="instructions-box">
+              <h3>📋 Instrucciones</h3>
+              <ul>
+                <li>Verás 10 mensajes que debes clasificar</li>
+                <li>Arrastra cada mensaje a la categoría correcta</li>
+                <li>Obtén retroalimentación inmediata en cada intento</li>
+                <li>
+                  Tu objetivo es clasificar correctamente todos los mensajes
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin: 0; background: #fafafa">
+            <h2 style="margin-bottom: 20px">Datos del estudiante</h2>
+            <div class="form-grid">
+              <div>
+                <label for="studentName">Nombre(s)</label>
+                <input id="studentName" type="text" placeholder="Tu nombre" />
+              </div>
+              <div>
+                <label for="studentLastname">Apellidos</label>
+                <input
+                  id="studentLastname"
+                  type="text"
+                  placeholder="Tus apellidos"
+                />
+              </div>
+              <div>
+                <label for="studentCareer">Carrera</label>
+                <select id="studentCareer">
+                  <option value="">Selecciona tu carrera</option>
+                  <option>TÉCNICO EN ACUACULTURA</option>
+                  <option>TÉCNICO EN MECÁNICA NAVAL</option>
+                  <option>TÉCNICO EN PREPARACIÓN DE ALIMENTOS Y BEBIDAS</option>
+                  <option>TÉCNICO EN RECREACIONES ACUÁTICAS</option>
+                  <option>TÉCNICO EN AIRE ACONDICIONADO</option>
+                  <option>TÉCNICO LABORATORISTA AMBIENTAL</option>
+                </select>
+              </div>
+              <div>
+                <label for="studentGroup">Grupo</label>
+                <select id="studentGroup">
+                  <option value="">Selecciona un grupo</option>
+                  <option>A</option>
+                  <option>B</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="startBtn">Comenzar 🎮</button>
+              <div class="error" id="startError"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="screenGame">
+        <div class="card">
+          <div class="topbar">
+            <div class="student-info">
+              <div class="pill" id="pillName">Estudiante:</div>
+              <div class="pill" id="pillCareer">Carrera:</div>
+              <div class="pill" id="pillGroup">Grupo:</div>
+            </div>
+            <div
+              class="pill"
+              id="pillProgress"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--warning-soft) 0%,
+                  #fde68a 100%
+                );
+                color: #92400e;
+              "
+            >
+              📊 0/10 clasificados
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card stat-correct">
+              <div class="stat-value" id="correctCount">0</div>
+              <div class="stat-label">✅ Correctos</div>
+            </div>
+            <div class="stat-card stat-incorrect">
+              <div class="stat-value" id="incorrectCount">0</div>
+              <div class="stat-label">❌ Incorrectos</div>
+            </div>
+            <div class="stat-card stat-accuracy">
+              <div class="stat-value" id="accuracyPercent">0%</div>
+              <div class="stat-label">📈 Precisión</div>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span>Progreso de clasificación</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="instructions-box">
+            <h3>💡 ¿Cómo clasificar?</h3>
+            <ul>
+              <li>
+                <strong>🟢 Verde:</strong> Mensajes que ayudan, respetan y
+                construyen comunidad
+              </li>
+              <li>
+                <strong>🔴 Rojo:</strong> Mensajes que dañan, ofenden o
+                destruyen la convivencia
+              </li>
+            </ul>
+          </div>
+
+          <div class="game-area">
+            <div class="messages-pile">
+              <div class="pile-header">📋 Mensajes por clasificar</div>
+              <div id="messagesContainer"></div>
+            </div>
+
+            <div class="category-column">
+              <div
+                class="category-box favors"
+                id="boxFavors"
+                data-category="favors"
+              >
+                <div class="category-header">
+                  <span class="category-icon">🟢</span>
+                  <span>Favorece a la comunidad</span>
+                </div>
+                <div id="favorsContainer"></div>
+              </div>
+
+              <div
+                class="category-box no-favors"
+                id="boxNoFavors"
+                data-category="no-favors"
+              >
+                <div class="category-header">
+                  <span class="category-icon">🔴</span>
+                  <span>No favorece a la comunidad</span>
+                </div>
+                <div id="noFavorsContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-success" id="finishBtn" disabled>
+              Ver resultados 🎉
+            </button>
+            <button class="btn btn-light" id="restartBtn">Reiniciar 🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="screenResults">
+        <div class="card">
+          <div class="results-section">
+            <div class="results-icon" id="resultIcon">🏆</div>
+            <h2 class="results-title" id="resultTitle">
+              ¡Actividad completada!
+            </h2>
+
+            <div class="results-grid">
+              <div class="result-card">
+                <strong id="finalName">-</strong>
+                <span>Estudiante</span>
+              </div>
+              <div class="result-card">
+                <strong id="finalCareer">-</strong>
+                <span>Carrera</span>
+              </div>
+              <div class="result-card">
+                <strong id="finalGroup">-</strong>
+                <span>Grupo</span>
+              </div>
+              <div class="result-card highlight">
+                <strong id="finalScore">-</strong>
+                <span>Calificación</span>
+              </div>
+            </div>
+
+            <div class="results-grid">
+              <div class="result-card">
+                <strong id="finalCorrect">0</strong>
+                <span>✅ Correctos</span>
+              </div>
+              <div class="result-card">
+                <strong id="finalIncorrect">0</strong>
+                <span>❌ Incorrectos</span>
+              </div>
+              <div class="result-card">
+                <strong id="finalAccuracy">0%</strong>
+                <span>📈 Precisión</span>
+              </div>
+              <div class="result-card">
+                <strong id="finalTotal">10</strong>
+                <span>📝 Total</span>
+              </div>
+            </div>
+
+            <div class="reflection-box">
+              <h3>💭 Reflexión</h3>
+              <p>
+                Las palabras tienen poder: los mensajes positivos construyen
+                confianza y convivencia, mientras que los mensajes negativos
+                dañan el ambiente social.
+              </p>
+              <p>
+                <strong>Recuerda:</strong> Antes de enviar un mensaje,
+                pregúntate: ¿esto ayuda a la comunidad o la daña?
+              </p>
+            </div>
+
+            <div class="evidence-box">
+              <h3>🆔 ID de Evidencia</h3>
+              <p>Guarda este código como comprobante de tu actividad:</p>
+              <div class="evidence-id" id="evidenceId">-</div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="playAgainBtn">
+                Hacer de nuevo 🔄
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feedback-popup" id="feedbackPopup"></div>
+
+    <script>
+      const messagesData = [
+        {
+          id: 1,
+          text: "¡Buen trabajo en equipo!",
+          emoji: "👏",
+          correctCategory: "favors",
+        },
+        {
+          id: 2,
+          text: "Nadie te pidió tu opinión",
+          emoji: "🤐",
+          correctCategory: "no-favors",
+        },
+        {
+          id: 3,
+          text: "Apoyo la idea de mi compañero",
+          emoji: "💪",
+          correctCategory: "favors",
+        },
+        {
+          id: 4,
+          text: "Esa ropa es horrible",
+          emoji: "👎",
+          correctCategory: "no-favors",
+        },
+        {
+          id: 5,
+          text: "Podemos resolver esto juntos",
+          emoji: "🤝",
+          correctCategory: "favors",
+        },
+        {
+          id: 6,
+          text: "Todos son muy tontos aquí",
+          emoji: "😤",
+          correctCategory: "no-favors",
+        },
+        {
+          id: 7,
+          text: "Me encantó tu proyecto",
+          emoji: "⭐",
+          correctCategory: "favors",
+        },
+        {
+          id: 8,
+          text: "No me importa lo que pienses",
+          emoji: "😒",
+          correctCategory: "no-favors",
+        },
+        {
+          id: 9,
+          text: "Respeto tu forma de pensar",
+          emoji: "🙏",
+          correctCategory: "favors",
+        },
+        {
+          id: 10,
+          text: "Mejor no digas nada, siempre estás mal",
+          emoji: "🚫",
+          correctCategory: "no-favors",
+        },
+      ];
+
+      const state = {
+        name: "",
+        lastname: "",
+        career: "",
+        group: "",
+        correctCount: 0,
+        incorrectCount: 0,
+        classifiedCount: 0,
+        placedMessages: [],
+        evidenceId: "",
+      };
+
+      const screenStart = document.getElementById("screenStart");
+      const screenGame = document.getElementById("screenGame");
+      const screenResults = document.getElementById("screenResults");
+
+      let draggedMessage = null;
+
+      function shuffleArray(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
+
+      function generateEvidenceId() {
+        const initials =
+          `${state.name.charAt(0) || "X"}${state.lastname.charAt(0) || "X"}`.toUpperCase();
+        const group = (state.group || "X").toUpperCase();
+        const careerCode = state.career.substring(0, 3).toUpperCase();
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
+        const random = Math.floor(1000 + Math.random() * 9000);
+        return `CDII3-A2-${initials}${group}-${stamp}-${random}`;
+      }
+
+      function showScreen(screen) {
+        [screenStart, screenGame, screenResults].forEach((s) =>
+          s.classList.remove("active"),
+        );
+        screen.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetState() {
+        state.correctCount = 0;
+        state.incorrectCount = 0;
+        state.classifiedCount = 0;
+        state.placedMessages = [];
+      }
+
+      function updateStats() {
+        const total = state.correctCount + state.incorrectCount;
+        const accuracy =
+          total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+        document.getElementById("correctCount").textContent =
+          state.correctCount;
+        document.getElementById("incorrectCount").textContent =
+          state.incorrectCount;
+        document.getElementById("accuracyPercent").textContent = accuracy + "%";
+
+        document.getElementById("pillProgress").textContent =
+          `📊 ${state.classifiedCount}/10 clasificados`;
+
+        const progress = (state.classifiedCount / messagesData.length) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+        document.getElementById("progressText").textContent =
+          Math.round(progress) + "%";
+
+        document.getElementById("finishBtn").disabled =
+          state.classifiedCount < messagesData.length;
+      }
+
+      function renderMessages() {
+        const container = document.getElementById("messagesContainer");
+        container.innerHTML = "";
+
+        const shuffledMessages = shuffleArray(messagesData);
+
+        shuffledMessages.forEach((msg) => {
+          const div = document.createElement("div");
+          div.className = "message-card";
+          div.id = `message-${msg.id}`;
+          div.draggable = true;
+          div.dataset.messageId = msg.id;
+          div.innerHTML = `<span class="message-emoji">${msg.emoji}</span><span>${msg.text}</span>`;
+
+          div.addEventListener("dragstart", handleDragStart);
+          div.addEventListener("dragend", handleDragEnd);
+
+          container.appendChild(div);
+        });
+      }
+
+      function handleDragStart(e) {
+        draggedMessage = e.target;
+        e.target.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", e.target.dataset.messageId);
+      }
+
+      function handleDragEnd(e) {
+        e.target.classList.remove("dragging");
+        document.querySelectorAll(".category-box").forEach((box) => {
+          box.classList.remove("drag-over");
+        });
+      }
+
+      document.querySelectorAll(".category-box").forEach((box) => {
+        box.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          box.classList.add("drag-over");
+        });
+
+        box.addEventListener("dragleave", () => {
+          box.classList.remove("drag-over");
+        });
+
+        box.addEventListener("drop", (e) => {
+          e.preventDefault();
+          box.classList.remove("drag-over");
+
+          const messageId = parseInt(e.dataTransfer.getData("text/plain"));
+          const message = messagesData.find((m) => m.id === messageId);
+          const droppedCategory = box.dataset.category;
+
+          if (!message || state.placedMessages.includes(messageId)) return;
+
+          const messageEl = document.getElementById(`message-${messageId}`);
+          messageEl.classList.add("moved");
+
+          const placedDiv = document.createElement("div");
+          placedDiv.className = "placed-message";
+
+          const isCorrect = message.correctCategory === droppedCategory;
+
+          if (isCorrect) {
+            placedDiv.classList.add("correct");
+            state.correctCount++;
+            showFeedback(
+              true,
+              "¡Muy bien! 🌟 Ese mensaje sí favorece a la comunidad",
+            );
+          } else {
+            placedDiv.classList.add("incorrect");
+            state.incorrectCount++;
+            const correctBox =
+              message.correctCategory === "favors" ? "🟢 Verde" : "🔴 Rojo";
+            showFeedback(
+              false,
+              `Hmm, piensa de nuevo... 🤔 Eso iba en ${correctBox}`,
+            );
+          }
+
+          placedDiv.innerHTML = `<span class="emoji">${message.emoji}</span><span>${message.text}</span>`;
+
+          if (droppedCategory === "favors") {
+            document.getElementById("favorsContainer").appendChild(placedDiv);
+          } else {
+            document.getElementById("noFavorsContainer").appendChild(placedDiv);
+          }
+
+          state.placedMessages.push(messageId);
+          state.classifiedCount++;
+
+          updateStats();
+        });
+      });
+
+      function showFeedback(isCorrect, message) {
+        const popup = document.getElementById("feedbackPopup");
+        popup.textContent = message;
+        popup.className = `feedback-popup show ${isCorrect ? "correct" : "incorrect"}`;
+
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 2000);
+      }
+
+      function buildResults() {
+        const fullName = `${state.name} ${state.lastname}`.trim();
+        const total = messagesData.length;
+        const accuracy = Math.round((state.correctCount / total) * 100);
+        const shortCareer =
+          state.career.length > 24
+            ? `${state.career.substring(0, 24)}...`
+            : state.career;
+
+        document.getElementById("finalName").textContent = fullName;
+        document.getElementById("finalCareer").textContent = shortCareer;
+        document.getElementById("finalGroup").textContent = state.group;
+        document.getElementById("finalScore").textContent = accuracy + "%";
+        document.getElementById("finalCorrect").textContent =
+          state.correctCount;
+        document.getElementById("finalIncorrect").textContent =
+          state.incorrectCount;
+        document.getElementById("finalAccuracy").textContent = accuracy + "%";
+        document.getElementById("finalTotal").textContent = total;
+
+        if (accuracy >= 80) {
+          document.getElementById("resultIcon").textContent = "🏆";
+          document.getElementById("resultTitle").textContent =
+            "¡Excelente trabajo!";
+        } else if (accuracy >= 60) {
+          document.getElementById("resultIcon").textContent = "👍";
+          document.getElementById("resultTitle").textContent = "¡Buen trabajo!";
+        } else {
+          document.getElementById("resultIcon").textContent = "💪";
+          document.getElementById("resultTitle").textContent =
+            "¡Sigue practicando!";
+        }
+
+        state.evidenceId = generateEvidenceId();
+        document.getElementById("evidenceId").textContent = state.evidenceId;
+      }
+
+      document.getElementById("startBtn").addEventListener("click", () => {
+        const name = document.getElementById("studentName").value.trim();
+        const lastname = document
+          .getElementById("studentLastname")
+          .value.trim();
+        const career = document.getElementById("studentCareer").value;
+        const group = document.getElementById("studentGroup").value;
+        const errorEl = document.getElementById("startError");
+
+        if (!name) {
+          errorEl.textContent = "Escribe tu nombre.";
+          errorEl.classList.add("show");
+          return;
+        }
+        if (!lastname) {
+          errorEl.textContent = "Escribe tus apellidos.";
+          errorEl.classList.add("show");
+          return;
+        }
+        if (!career) {
+          errorEl.textContent = "Selecciona tu carrera.";
+          errorEl.classList.add("show");
+          return;
+        }
+        if (!group) {
+          errorEl.textContent = "Selecciona un grupo.";
+          errorEl.classList.add("show");
+          return;
+        }
+
+        errorEl.classList.remove("show");
+        state.name = name;
+        state.lastname = lastname;
+        state.career = career;
+        state.group = group;
+
+        document.getElementById("pillName").textContent = `Estudiante: ${name}`;
+        document.getElementById("pillCareer").textContent =
+          `Carrera: ${career.substring(0, 20)}...`;
+        document.getElementById("pillGroup").textContent = `Grupo: ${group}`;
+
+        resetState();
+        document.getElementById("favorsContainer").innerHTML = "";
+        document.getElementById("noFavorsContainer").innerHTML = "";
+        renderMessages();
+        updateStats();
+        showScreen(screenGame);
+      });
+
+      document.getElementById("finishBtn").addEventListener("click", () => {
+        buildResults();
+        showScreen(screenResults);
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        resetState();
+        document.getElementById("favorsContainer").innerHTML = "";
+        document.getElementById("noFavorsContainer").innerHTML = "";
+        renderMessages();
+        updateStats();
+      });
+
+      document.getElementById("playAgainBtn").addEventListener("click", () => {
+        resetState();
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentLastname").value = "";
+        document.getElementById("studentCareer").value = "";
+        document.getElementById("studentGroup").value = "";
+        document.getElementById("favorsContainer").innerHTML = "";
+        document.getElementById("noFavorsContainer").innerHTML = "";
+        renderMessages();
+        updateStats();
+        showScreen(screenStart);
+      });
+
+      updateStats();
+    </script>
+  </body>
+</html>
